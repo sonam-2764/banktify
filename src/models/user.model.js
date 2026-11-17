@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
+import bcrypt from "bcrypt";
 
-const userSchema = mongoose.Schema({
+const userSchema = new mongoose.Schema({
     email: {
         required: [true, "email is required"],
         type: String,
@@ -9,5 +10,31 @@ const userSchema = mongoose.Schema({
         lowercase: true
         //match
     },
-    
-})
+    name:{
+        type: String,
+        required: [true, "Name is required"],
+    },
+    password: {
+        type: String,
+        required: [true, "Password is required for creating an account"],
+        minlength: [6,"Password must contain atleast 6 characters"],
+        select: false
+    }
+},{
+    timestamps: true
+});
+
+userSchema.pre("save", async function (next){
+    if(!this.isModified("password")){
+        return next();
+    }
+
+    this.password = await bcrypt.hash(this.password, 10);
+    return next();
+});
+
+userSchema.methods.comparePassword = async function (password){
+    return await bcrypt.compare(password, this.password);
+};
+
+export const userModel = mongoose.model("user", userSchema);

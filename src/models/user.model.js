@@ -8,5 +8,6 @@ const userSchema = mongoose.Schema({
         trim: true,
         lowercase: true
         //match
-    }
+    },
+    
 })

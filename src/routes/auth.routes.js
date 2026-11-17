@@ -1,8 +1,7 @@
 
 
 import express from "express";
-import { userRegisterController } from "../controllers/auth.controller";
-import authController from "../controllers/auth.controller"
+import { userRegisterController } from "../controllers/auth.controller.js";
 
 
 
@@ -11,7 +10,7 @@ const router = express.Router();
 
 
 
-router.post("/register", authController.userRegisterController)
+router.post("/register", userRegisterController)
 
 
 

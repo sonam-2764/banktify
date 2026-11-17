@@ -22,8 +22,11 @@
   "homepage": "https://github.com/sonam-2764/banktify#readme",
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "json": "^11.0.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.2",
     "nodemon": "^3.1.11"
   }

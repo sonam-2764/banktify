@@ -41,7 +41,14 @@ export const sendEmail = async (to, subject, text, html) => {
 
 
 
-async function sendRegisterationEmail(yserEmail,name) {
+export async function sendRegisterationEmail(userEmail,name) {
     const subject = 'Welcome to Banktify';
+    const text = `Hello ${name}, \n Thank you for registering at Banktify.
+    We're excited to have you on board! \n \n Best regards,\n The Banktify Team`;    
+    const html = `<p>Hello ${name},</p><p> Thank you for registering at Banktify.
+    We're excited to have you on board!</p><p> Best regards,<br> The Banktify Team</p>`; 
     
+    await sendEmail(userEmail, subject, text, html);
 }
+
+

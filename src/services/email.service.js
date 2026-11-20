@@ -1,5 +1,11 @@
-import { configDotenv } from 'dotenv';
+import "dotenv/config";
 import nodemailer from 'nodemailer';
+
+
+
+
+
+
 //transporter communicates with smtp server
 const transporter = nodemailer.createTransport({
   service: 'gmail',

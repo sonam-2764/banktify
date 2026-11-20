@@ -2,7 +2,7 @@
 
 import { userModel } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
-import { sendRegisterationEmail,  } from "../services/email.service.js";
+import { sendEmail, sendRegisterationEmail,  } from "../services/email.service.js";
 
 
 
@@ -70,4 +70,6 @@ export async function userLoginController(req, res, next){
             name:user.name
         }, token
     })
+
+    await sendEmail()
 }

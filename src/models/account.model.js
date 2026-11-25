@@ -9,7 +9,8 @@ const accountSchema= new mongoose.Schema({
     {
         type:mongoose.Schema.Types.ObjectId,
         ref:"user",
-        required:[true, "Account must be assosiated with the user"]
+        required:[true, "Account must be assosiated with the user"],
+        index: true
     },
     status:{
         enum:{
@@ -25,3 +26,8 @@ const accountSchema= new mongoose.Schema({
 },{
     timestamps: true
 })
+
+//compound index -- when we create index on two field at the same time 
+accountSchema.index({user:1, status:1})
+
+export const accountModel= mongoose.model("account", accountSchema);

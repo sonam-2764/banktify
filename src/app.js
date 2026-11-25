@@ -5,7 +5,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 
 
-//Routes
+//Routes are imported 
 import authRouter from "./routes/auth.routes.js";
 import accountRouter from "./routes/account.routes.js"
 

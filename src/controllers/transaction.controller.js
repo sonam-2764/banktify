@@ -172,9 +172,27 @@ async function createTransaction ( req, res){
 
     await session.commitTransaction()
     session.endSession()
+ //we did it(start session and end session) so that either step 5 to 8 gets executed or none gets executed
 
 
 
-    //we did it so that either step 5 to 8 gets executed or none gets executed
+
+
+
+
+
+
+
+
+    //SENDING EMAIL NOTIFICATION
+    await emailService.sendTransactionEmail(req.user.email, req.user.name, amount, toAccount)
+     return res.status(201).json({
+        message:"transaction completed successfully",
+        transaction : transaction
+     })
 
 }
+
+
+
+export

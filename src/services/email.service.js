@@ -58,3 +58,20 @@ export async function sendRegisterationEmail(userEmail,name) {
 }
 
 
+  export async function sendTransactionEmail(userEmail, name, amount, toAccount){
+    const subject = "Transaction Successful";
+    const text = `Hello ${name}, \n\n Your transaction of ${amount} to account ${toAccount} was successful.\n Best regards,\n The Banktify team`;
+    const html = `<p>Hello ${name},</p><p> Your transaction of ${amount} to account ${toAccount} was successful.</p><p>Best regards,<br> The Banktify team`;
+
+    await sendEmail(userEmail, subject, text, html);
+  }
+
+
+
+export async function sendTransactionFailureEmail(userEmail, name, amount, toAccount) {
+    const subject = "Transaction Failed";
+    const text = `Hello ${name},\n\nWe regret to inform you that your transaction of ${amount} to account ${toAccount} has failed. Please try again later.\n\nBest regards,\nThe Banktify Team`;
+    const html = `<p>Hello ${name},</p><p>We regret to inform you that your transaction of ${amount} to account ${toAccount} has failed. Please try again later.</p><p>Best regards,<br>The Banktify Team</p>`;
+
+    await sendEmail(userEmail, subject, text, html);
+}

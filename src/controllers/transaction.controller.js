@@ -1,12 +1,13 @@
 import { transactionModel } from "../models/transaction.model";
 import ledgerModel from "../models/ledger.model";
 import { request } from "express";
-import accountModel from "../models/account.model.js"
+import {accountModel} from "../models/account.model.js"
 import {
     sendRegisterationEmail,
     sendTransactionEmail,
     sendTransactionFailureEmail,
 } from "../services/email.service.js";
+//import * as emailService from "../services/email.service.js";
 
 
 
@@ -17,7 +18,7 @@ import {
 //create new transaction
 // the 10 step transfer flow:
 // 1.validate request
-// 2. validate idempotency Key
+// 2. validate idempotency Key(checks same payment 2 baar nhi ho jaye)
 // 3.check account status
 // 4.derieve sender balance from ledger
 // 5. create transaction[pending]
@@ -33,11 +34,11 @@ async function createTransaction ( req, res){
     const {fromAccount, toAccount, amount, idempotencyKey} = req.body;
     if(!fromAccount || !toAccount || !amount || !idempotencyKey){
        return res.status(400).json({
-            message:"fromAccount,toAccount, amount, idempotencyKey are required";
+            message:"fromAccount,toAccount, amount, idempotencyKey are required"
         })
     }
 
-
+   //VALIDATE REQUEST
 
     const fromUserAccount = await accountModel.findOne({
             _id: fromAccount
@@ -48,9 +49,44 @@ async function createTransaction ( req, res){
         _id:toAccount
     })
 
-    if(!fromUserAccount || !toAccount){
+    if(!fromUserAccount || !toUserAccount){
         return res.status(400).json({
             message: "Invalid fromAccount or toAccount"
         })
+    }
+
+
+
+
+    //VALIDATE IDEMPOTENCY KEY
+    const isTransactionAlreadyExists = await transactionModel.findOne({
+        idempotencyKey : idempotencyKey
+    })
+
+
+    if(isTransactionAlreadyExists){
+        if(isTransactionAlreadyExists.status === "COMPLETED"){
+            res.status(200).json({
+                message: "Transaction already processed",
+                transaction : isTransactionAlreadyExists
+            })
+        }
+        if(isTransactionAlreadyExists.status === "PENDING"){
+            res.status(200).json({
+                message:"Transaction is still procesing"
+            })
+        }
+
+        if(isTransactionAlreadyExists.status === "FAILED"){
+            res.status(500).json({
+                message:"Transaction failed, please try again later"
+            })
+        }
+
+        if(isTransactionAlreadyExists.status === "REVERSED"){
+            res.status(500).json({
+                message:"Transaction was reversed, please retry"
+            })
+        }
     }
 }

@@ -58,6 +58,10 @@ async function createTransaction ( req, res){
 
 
 
+
+
+
+
     //VALIDATE IDEMPOTENCY KEY
     const isTransactionAlreadyExists = await transactionModel.findOne({
         idempotencyKey : idempotencyKey
@@ -66,27 +70,42 @@ async function createTransaction ( req, res){
 
     if(isTransactionAlreadyExists){
         if(isTransactionAlreadyExists.status === "COMPLETED"){
-            res.status(200).json({
+            return res.status(200).json({
                 message: "Transaction already processed",
                 transaction : isTransactionAlreadyExists
             })
         }
         if(isTransactionAlreadyExists.status === "PENDING"){
-            res.status(200).json({
+           return res.status(200).json({
                 message:"Transaction is still procesing"
             })
         }
 
         if(isTransactionAlreadyExists.status === "FAILED"){
-            res.status(500).json({
+            return res.status(500).json({
                 message:"Transaction failed, please try again later"
             })
         }
 
         if(isTransactionAlreadyExists.status === "REVERSED"){
-            res.status(500).json({
+            return res.status(500).json({
                 message:"Transaction was reversed, please retry"
             })
         }
+    }
+
+
+
+
+
+
+
+
+
+    //CHECCK ACCOUNT STATUS 
+    if(fromUserAccount.status !== "ACTIVE" || toUserAccount.status !== "ACTIVE"){
+            return res.status(400).json({
+                message: "Both fromAccount and toAccount must be ACTIVE to process transaction"
+            })
     }
 }

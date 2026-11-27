@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-
+import ledgerModel from "./ledger.model";
 
 
 
@@ -32,5 +32,48 @@ const accountSchema= new mongoose.Schema({
 
 //compound index -- when we create index on two field at the same time 
 accountSchema.index({user:1, status:1})
+
+accountSchema.methods.getBalance = async function(){
+        const balanceData = await ledgerModel.aggregate([
+            {$match : {account: this._id}},
+            {
+                $group: {
+                    _id:null,
+                    totalDebit:{
+                        $sum:{
+                            $cond:[
+                                {Seq:["$type", "DEBIT"]},
+                                    "amount",
+                                    0
+                            ]
+                                }
+                            
+                        },
+                    
+                    totalCredit :{
+                        $sum:{
+                            $cond:[
+                                {Seq: ["$type", "CREDIT"]},
+                                "amount",
+                                0
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                $project: {
+                    _id:0,
+                    balance: { $subtract: ["$totalCredit", "$totalDebit"]}
+                }
+            }
+        ])
+
+
+        if(balanceData.length === 0){
+            return 0
+        }
+        return balanceData[0].balance
+}
 
 export const accountModel= mongoose.model("account", accountSchema);

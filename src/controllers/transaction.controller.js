@@ -108,4 +108,20 @@ async function createTransaction ( req, res){
                 message: "Both fromAccount and toAccount must be ACTIVE to process transaction"
             })
     }
+
+
+
+
+
+
+
+
+    //DERIEVE SENDER BALANCE FROM LEDGER
+    const balance = await fromUserAccount.getBalance()
+
+    if(balance < amount){
+        res.status(400).json({
+            message: `Insufficient balance in fromAccount . Current balanceis ${balance}. Requesed amount is ${amount}`
+        })
+    }
 }

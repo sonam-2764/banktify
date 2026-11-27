@@ -1,14 +1,14 @@
-import { transactionModel } from "../models/transaction.model";
-import ledgerModel from "../models/ledger.model";
+import { transactionModel } from "../models/transaction.model.js";
+import ledgerModel from "../models/ledger.model.js";
 import { request } from "express";
 import {accountModel} from "../models/account.model.js"
-import {
-    sendRegisterationEmail,
-    sendTransactionEmail,
-    sendTransactionFailureEmail,
-} from "../services/email.service.js";
+// import {
+//     sendRegisterationEmail,
+//     sendTransactionEmail,
+//     sendTransactionFailureEmail,
+// } from "../services/email.service.js";
 import mongoose from "mongoose";
-//import * as emailService from "../services/email.service.js";
+import * as emailService from "../services/email.service.js";
 
 
 
@@ -121,7 +121,7 @@ async function createTransaction ( req, res){
     const balance = await fromUserAccount.getBalance()
 
     if(balance < amount){
-        res.status(400).json({
+        return res.status(400).json({
             message: `Insufficient balance in fromAccount . Current balanceis ${balance}. Requesed amount is ${amount}`
         })
     }
@@ -195,4 +195,4 @@ async function createTransaction ( req, res){
 
 
 
-export
+export default createTransaction;

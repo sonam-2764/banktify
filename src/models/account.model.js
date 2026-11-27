@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import ledgerModel from "./ledger.model";
+import ledgerModel from "./ledger.model.js";
 
 
 

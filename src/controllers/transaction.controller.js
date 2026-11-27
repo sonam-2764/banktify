@@ -7,6 +7,7 @@ import {
     sendTransactionEmail,
     sendTransactionFailureEmail,
 } from "../services/email.service.js";
+import mongoose from "mongoose";
 //import * as emailService from "../services/email.service.js";
 
 
@@ -124,4 +125,56 @@ async function createTransaction ( req, res){
             message: `Insufficient balance in fromAccount . Current balanceis ${balance}. Requesed amount is ${amount}`
         })
     }
+
+
+
+
+
+
+
+
+
+
+
+    //CREATE TRANSACTION 
+    const session = await mongoose.startSession()
+    session.startTransaction()
+
+    const transaction = await transactionModel.create({
+        fromAccount,
+        toAccount,
+        amount,
+        idempotencyKey,
+        status:"PENDING"
+    },{session})
+
+
+    //ledger entries
+    const debitLedgerEntry = await ledgerModel.create({
+        account: fromAccount,
+        amount: amount,
+        transaction: transaction._id,
+        type:"DEBIT"
+    },{session 
+    })
+    const creditLedgerEntry = await ledgerModel.create({
+        account: toAccount,
+        amount: amount,
+        transaction: transaction._id,
+        type:"CREDIT"
+    },{session})
+
+    //mark transaction complete
+    transaction.status = "COMPLETED"
+    await transaction.save({session })
+
+
+
+    await session.commitTransaction()
+    session.endSession()
+
+
+
+    //we did it so that either step 5 to 8 gets executed or none gets executed
+
 }

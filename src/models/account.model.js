@@ -53,7 +53,7 @@ accountSchema.methods.getBalance = async function(){
                     totalCredit :{
                         $sum:{
                             $cond:[
-                                {Seq: ["$type", "CREDIT"]},
+                                {$eq: ["$type", "CREDIT"]},
                                 "amount",
                                 0
                             ]

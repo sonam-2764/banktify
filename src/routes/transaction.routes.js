@@ -9,6 +9,8 @@ const transactionRoutes = Router();
 //creating an api
 transactionRoutes.post("/", authMiddleware, createTransaction)
 
+transactionRoutes.post("/system/initial-funds", authSystemUserMiddleware, createTransaction)
+
 
 
 export default transactionRoutes;

@@ -12,3 +12,28 @@ export async function createAccountController(req, res){
         account
     })
 }
+
+
+export async function getUserAccountController(req, res){
+    const accounts = await accountModel.find({user: req.user._id});
+    res.status(200).json({
+        accounts
+    })
+}
+
+
+
+export async function getAccountBalanceController(req, res){
+    const {accountId} =req.params;
+
+    const account = await accountModel.findOne({ 
+        _id: accountId,
+        user: req.user._id})
+
+
+        if(!account){
+            return res.status(404).json({
+                message: "Account not found"
+            })
+        }
+}

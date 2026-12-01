@@ -1,11 +1,18 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.middleware.js";
-import { createAccountController } from "../controllers/account.controller.js";
+import { createAccountController, getUserAccountController } from "../controllers/account.controller.js";
 const router = express.Router();
 
 
 //creating an api
 router.post("/",authMiddleware,createAccountController)
+
+
+router.get("/", authMiddleware, getUserAccountController)
+
+
+
+router.get("/balance/:accountId", authMiddleware, get)
 
 export default router;
 //we can use export const router = express.Router(); but then we need to import it with curly braces 

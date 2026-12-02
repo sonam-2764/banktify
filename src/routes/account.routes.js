@@ -11,7 +11,6 @@ router.post("/",authMiddleware,createAccountController)
 router.get("/", authMiddleware, getUserAccountController)
 
 
-
 router.get("/balance/:accountId", authMiddleware, getAccountBalanceController)
 
 export default router;

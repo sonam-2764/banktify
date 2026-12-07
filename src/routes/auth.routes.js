@@ -1,7 +1,7 @@
 
 
 import express from "express";
-import { userRegisterController } from "../controllers/auth.controller.js";
+import { userLogoutController, userRegisterController } from "../controllers/auth.controller.js";
 import { userLoginController } from "../controllers/auth.controller.js";
 
 

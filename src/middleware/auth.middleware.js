@@ -1,5 +1,6 @@
 import { userModel } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+import tokenBlackListModel from "../models/blackList.model.js";
 
 
 
@@ -10,7 +11,13 @@ export async function authMiddleware(req, res , next){
             message:"Unauthorized access , token not found!"
         })
     }
+    const isBlacklisted = await tokenBlackListModel.findOne({token})
 
+        if(isBlacklisted){
+            return res.status(401).json({
+                message :"Unauthorized access, Token is invalid "
+            })
+        }
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const user = await userModel.findById(decoded.userId);//find detail of user from database
@@ -35,6 +42,14 @@ export async function systemUserMiddleware(req, res, next){
         if(!token){
             return res.status(401).json({
                 message:"Unauthorized access, token is missing"
+            })
+        }
+
+        const isBlacklisted = await tokenBlackListModel.findOne({token})
+
+        if(isBlacklisted){
+            return res.status(401).json({
+                message :"Unauthorized access, Token is invalid "
             })
         }
          try {

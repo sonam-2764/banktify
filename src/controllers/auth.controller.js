@@ -3,6 +3,7 @@
 import { userModel } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import { sendEmail, sendRegisterationEmail,  } from "../services/email.service.js";
+import tokenBlackListModel from "../models/blackList.model.js";
 
 
 
@@ -72,4 +73,24 @@ export async function userLoginController(req, res, next){
     })
 
     await sendEmail()
+}
+
+
+
+export async function userLogoutController(req, res){
+    const token = req.cookies.token || req.headers.authorization?.split(" ")[1]
+
+    if(!token){
+        return res.status(400).json({
+            message:"User logged out successfully"
+        })
+    }
+        res.cookies("token", "" )
+        await tokenBlackListModel.create({
+            token: token
+        })
+
+        res.status(200).json({
+            message : "User logged out successfully"
+        })
 }

@@ -14,6 +14,9 @@ const router = express.Router();
 router.post("/register", userRegisterController)
 router.post("/login",userLoginController )
 
+//logout api
+router.post("/logout", userLogoutController);
+
 
 
 export default router;

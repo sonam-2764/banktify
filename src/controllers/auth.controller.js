@@ -80,17 +80,21 @@ export async function userLoginController(req, res, next){
 export async function userLogoutController(req, res){
     const token = req.cookies.token || req.headers.authorization?.split(" ")[1]
 
+    res.clearCookie("token")
+
     if(!token){
-        return res.status(400).json({
+        return res.status(200).json({
             message:"User logged out successfully"
         })
     }
-        res.cookies("token", "" )
-        await tokenBlackListModel.create({
-            token: token
-        })
 
-        res.status(200).json({
-            message : "User logged out successfully"
-        })
+    await tokenBlackListModel.updateOne(
+        { token },
+        { $setOnInsert: { token } },
+        { upsert: true }
+    )
+
+    return res.status(200).json({
+        message : "User logged out successfully"
+    })
 }

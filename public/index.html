@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Banktify — Double-Entry Ledger Banking</title>
+    <title>Banktify — Online Banking</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -14,49 +14,50 @@
 
     <!-- AUTHENTICATION VIEW -->
     <main id="auth-view" class="auth-shell">
-        <section class="auth-hero">
-            <div class="brand-badge">
-                <span class="brand-dot"></span>
-                <span>BANKTIFY LEDGER ENGINE</span>
+        <section class="auth-intro">
+            <div class="brand-lockup">
+                <span class="brand-emblem">B</span>
+                <div>
+                    <span class="brand-title">Banktify</span>
+                    <span class="brand-sub">Personal &amp; Treasury Banking</span>
+                </div>
             </div>
-            <h1>Precision banking built on an immutable ledger.</h1>
-            <p class="hero-subtitle">
-                Every transfer runs inside an atomic MongoDB session with double-entry DEBIT/CREDIT accounting, real-time balance aggregation, and idempotency protection.
+
+            <h1>Simple, dependable banking for everyday accounts and transfers.</h1>
+            <p class="intro-copy">
+                Manage your INR accounts, verify real-time balances, and send funds with clear transaction receipts.
             </p>
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <span class="feature-title">Atomic Sessions</span>
-                    <span class="feature-desc">All-or-nothing transaction commits with rollback safety.</span>
+
+            <div class="pastel-notes">
+                <div class="note-card note-sage">
+                    <strong>Account Management</strong>
+                    <span>Open INR accounts and check live balances anytime.</span>
                 </div>
-                <div class="feature-item">
-                    <span class="feature-title">Immutable Ledger</span>
-                    <span class="feature-desc">Balances derived dynamically from append-only entries.</span>
+                <div class="note-card note-blue">
+                    <strong>Protected Transfers</strong>
+                    <span>Reference keys prevent duplicate payments on retries.</span>
                 </div>
-                <div class="feature-item">
-                    <span class="feature-title">Idempotency Guard</span>
-                    <span class="feature-desc">UUID request keys prevent duplicate transfers on retries.</span>
-                </div>
-                <div class="feature-item">
-                    <span class="feature-title">JWT + Blacklist</span>
-                    <span class="feature-desc">Secure cookie &amp; Bearer auth with instant token revocation.</span>
+                <div class="note-card note-lavender">
+                    <strong>Clean Audit Trail</strong>
+                    <span>Every transfer records paired debit and credit entries.</span>
                 </div>
             </div>
         </section>
 
         <section class="auth-card">
-            <div class="tab-switch" role="tablist" aria-label="Authentication mode">
+            <div class="tab-switch" role="tablist" aria-label="Sign in or register">
                 <button id="tab-login" class="tab-btn active" type="button" data-auth-tab="login">Sign In</button>
-                <button id="tab-register" class="tab-btn" type="button" data-auth-tab="register">Create Account</button>
+                <button id="tab-register" class="tab-btn" type="button" data-auth-tab="register">Register</button>
             </div>
 
             <form id="login-form" class="form-stack">
                 <div class="form-header">
-                    <h2>Welcome back</h2>
-                    <p>Sign in to manage your accounts and transfers.</p>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your registered email and password to continue.</p>
                 </div>
                 <label class="field">
                     <span>Email address</span>
-                    <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+                    <input type="email" name="email" placeholder="name@example.com" required autocomplete="email" />
                 </label>
                 <label class="field">
                     <span>Password</span>
@@ -67,20 +68,20 @@
 
             <form id="register-form" class="form-stack hidden">
                 <div class="form-header">
-                    <h2>Create your profile</h2>
-                    <p>Register a Banktify user to open accounts and transact.</p>
+                    <h2>Create a new profile</h2>
+                    <p>Register to open accounts and start making transfers.</p>
                 </div>
                 <label class="field">
                     <span>Full name</span>
-                    <input type="text" name="name" placeholder="Alex Morgan" required autocomplete="name" />
+                    <input type="text" name="name" placeholder="e.g. Ananya Sharma" required autocomplete="name" />
                 </label>
                 <label class="field">
                     <span>Email address</span>
-                    <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+                    <input type="email" name="email" placeholder="name@example.com" required autocomplete="email" />
                 </label>
                 <label class="field">
                     <span>Password</span>
-                    <input type="password" name="password" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password" />
+                    <input type="password" name="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" />
                 </label>
                 <button type="submit" class="btn btn-primary btn-full">Create Profile</button>
             </form>
@@ -92,93 +93,94 @@
     <!-- DASHBOARD VIEW -->
     <div id="dashboard-view" class="dashboard-shell hidden">
         <header class="topbar">
-            <div class="topbar-left">
-                <div class="logo-mark">B</div>
-                <div>
-                    <span class="logo-name">Banktify</span>
-                    <span class="logo-tag">Ledger Portal</span>
-                </div>
-            </div>
-
-            <div class="topbar-right">
-                <div class="user-chip">
-                    <span id="user-avatar" class="avatar">U</span>
-                    <div class="user-meta">
-                        <strong id="user-name">User</strong>
-                        <small id="user-email">user@example.com</small>
+            <div class="topbar-inner">
+                <div class="topbar-left">
+                    <span class="brand-emblem small">B</span>
+                    <div>
+                        <span class="logo-name">Banktify</span>
+                        <span class="logo-tag">Account Portal</span>
                     </div>
                 </div>
-                <button id="refresh-btn" class="btn btn-ghost" type="button" title="Refresh accounts and balances">Refresh</button>
-                <button id="logout-btn" class="btn btn-outline-danger" type="button">Sign Out</button>
+
+                <div class="topbar-right">
+                    <div class="user-chip">
+                        <span id="user-avatar" class="avatar">U</span>
+                        <div class="user-meta">
+                            <strong id="user-name">User</strong>
+                            <small id="user-email">user@example.com</small>
+                        </div>
+                    </div>
+                    <button id="refresh-btn" class="btn btn-soft" type="button">Refresh</button>
+                    <button id="logout-btn" class="btn btn-rose" type="button">Sign Out</button>
+                </div>
             </div>
         </header>
 
         <main class="dashboard-content">
-            <!-- SUMMARY STATS -->
-            <section class="stats-grid" aria-label="Account summary">
-                <article class="stat-card">
-                    <span class="stat-label">Total Portfolio Balance</span>
+            <!-- OVERVIEW STRIP -->
+            <section class="stats-grid" aria-label="Portfolio summary">
+                <article class="stat-card tint-blue">
+                    <span class="stat-label">Total Balance</span>
                     <strong id="stat-total-balance" class="stat-value mono">₹0.00</strong>
-                    <span class="stat-hint">Derived live from immutable ledger entries</span>
+                    <span class="stat-hint">Across all your accounts</span>
                 </article>
-                <article class="stat-card">
+                <article class="stat-card tint-sage">
                     <span class="stat-label">Active Accounts</span>
                     <strong id="stat-active-accounts" class="stat-value mono">0</strong>
-                    <span class="stat-hint">Accounts ready for debit/credit transfers</span>
+                    <span class="stat-hint">Available for transfers</span>
                 </article>
-                <article class="stat-card">
-                    <span class="stat-label">Session Transactions</span>
+                <article class="stat-card tint-lavender">
+                    <span class="stat-label">Recent Activity</span>
                     <strong id="stat-tx-count" class="stat-value mono">0</strong>
-                    <span class="stat-hint">Executed transfers &amp; initial fundings</span>
+                    <span class="stat-hint">Transfers in this session</span>
                 </article>
             </section>
 
             <div class="main-grid">
-                <!-- LEFT COLUMN: ACCOUNTS -->
-                <section class="panel accounts-panel">
+                <!-- LEFT: ACCOUNTS -->
+                <section class="panel">
                     <div class="panel-header">
                         <div>
-                            <h2>Your Accounts</h2>
-                            <p>Each account has an independent MongoDB ObjectId and live ledger balance.</p>
+                            <h2>My Accounts</h2>
+                            <p>Select an account to copy its ID or prefill a transfer.</p>
                         </div>
                         <button id="create-account-btn" class="btn btn-primary" type="button">+ New Account</button>
                     </div>
 
                     <div id="accounts-list" class="accounts-list">
-                        <!-- Account cards injected by app.js -->
+                        <!-- Rendered by app.js -->
                     </div>
                 </section>
 
-                <!-- RIGHT COLUMN: TRANSFERS & SYSTEM FUNDING -->
-                <section class="panel transfer-panel">
+                <!-- RIGHT: TRANSFERS -->
+                <section class="panel">
                     <div class="panel-header">
                         <div>
-                            <h2>Execute Transfer</h2>
-                            <p>Atomic double-entry ledger transfer with idempotency verification.</p>
+                            <h2>Send Money</h2>
+                            <p>Transfer funds between accounts or allocate initial system funds.</p>
                         </div>
                     </div>
 
-                    <div class="tab-switch compact" role="tablist" aria-label="Transfer operation">
-                        <button id="op-tab-transfer" class="tab-btn active" type="button" data-op-tab="transfer">Standard Transfer</button>
-                        <button id="op-tab-initial" class="tab-btn" type="button" data-op-tab="initial">System Initial Funds</button>
+                    <div class="tab-switch compact" role="tablist" aria-label="Transfer mode">
+                        <button id="op-tab-transfer" class="tab-btn active" type="button" data-op-tab="transfer">Account Transfer</button>
+                        <button id="op-tab-initial" class="tab-btn" type="button" data-op-tab="initial">Initial Funds (System)</button>
                     </div>
 
-                    <!-- STANDARD TRANSFER FORM -->
                     <form id="transfer-form" class="form-stack">
                         <label class="field">
                             <span>From Account</span>
                             <select id="transfer-from" name="fromAccount" required>
-                                <option value="">Select sender account...</option>
+                                <option value="">Choose an account...</option>
                             </select>
                         </label>
 
                         <label class="field">
                             <span>To Account ID</span>
-                            <input id="transfer-to" type="text" name="toAccount" class="mono" placeholder="Paste destination account ObjectId" required />
+                            <input id="transfer-to" type="text" name="toAccount" class="mono" placeholder="Paste recipient account ID" required />
                         </label>
 
                         <div id="quick-to-accounts" class="quick-chips hidden">
-                            <span class="quick-label">Your other accounts:</span>
+                            <span class="quick-label">Quick fill from your accounts:</span>
                             <div id="quick-to-chips" class="chips-row"></div>
                         </div>
 
@@ -189,64 +191,63 @@
 
                         <label class="field">
                             <div class="field-label-row">
-                                <span>Idempotency Key</span>
-                                <button id="regen-transfer-key" class="link-btn" type="button">Regenerate UUID</button>
+                                <span>Reference Key (Idempotency)</span>
+                                <button id="regen-transfer-key" class="link-btn" type="button">New Key</button>
                             </div>
                             <input id="transfer-key" type="text" name="idempotencyKey" class="mono" required />
-                            <small class="field-hint">Re-submitting with the same key safely returns the existing transaction without double-charging.</small>
+                            <small class="field-hint">Submitting the same reference key twice returns the original transaction safely.</small>
                         </label>
 
-                        <button type="submit" class="btn btn-primary btn-full">Send Transfer</button>
+                        <button type="submit" class="btn btn-primary btn-full">Confirm Transfer</button>
                     </form>
 
-                    <!-- SYSTEM INITIAL FUNDS FORM -->
                     <form id="initial-funds-form" class="form-stack hidden">
                         <div class="inline-alert info">
-                            <strong>System User Endpoint:</strong> Calls <code>POST /api/transactions/system/initial-funds</code>. Requires a user with <code>systemUser: true</code> and an active system account.
+                            <strong>System Access Required:</strong> Only users marked <code>systemUser: true</code> can issue initial funds.
                         </div>
 
                         <label class="field">
-                            <span>Destination Account ID (<code>toAccount</code>)</span>
-                            <input id="initial-to" type="text" name="toAccount" class="mono" placeholder="Paste target account ObjectId" required />
+                            <span>Recipient Account ID</span>
+                            <input id="initial-to" type="text" name="toAccount" class="mono" placeholder="Paste target account ID" required />
                         </label>
 
                         <div id="quick-initial-accounts" class="quick-chips hidden">
-                            <span class="quick-label">Your accounts:</span>
+                            <span class="quick-label">Quick fill from your accounts:</span>
                             <div id="quick-initial-chips" class="chips-row"></div>
                         </div>
 
                         <label class="field">
-                            <span>Initial Fund Amount (INR)</span>
+                            <span>Amount (INR)</span>
                             <input id="initial-amount" type="number" name="amount" class="mono" min="1" step="0.01" placeholder="10000" required />
                         </label>
 
                         <label class="field">
                             <div class="field-label-row">
-                                <span>Idempotency Key</span>
-                                <button id="regen-initial-key" class="link-btn" type="button">Regenerate UUID</button>
+                                <span>Reference Key (Idempotency)</span>
+                                <button id="regen-initial-key" class="link-btn" type="button">New Key</button>
                             </div>
                             <input id="initial-key" type="text" name="idempotencyKey" class="mono" required />
                         </label>
 
-                        <button type="submit" class="btn btn-primary btn-full">Mint Initial Funds</button>
+                        <button type="submit" class="btn btn-primary btn-full">Deposit Initial Funds</button>
                     </form>
 
                     <div id="transfer-feedback" class="inline-alert hidden" role="status"></div>
                 </section>
             </div>
 
-            <!-- TRANSACTION RECEIPTS LOG -->
-            <section class="panel receipts-panel">
+            <!-- STATEMENT / RECEIPTS -->
+            <section class="panel">
                 <div class="panel-header">
                     <div>
-                        <h2>Transaction Receipts &amp; Idempotency Log</h2>
-                        <p>Live receipts returned by the backend during this session. Click <strong>Replay Key</strong> to demonstrate idempotency protection.</p>
+                        <h2>Recent Statements &amp; Receipts</h2>
+                        <p>Transactions completed during your session. You can reuse a reference key to verify idempotency.</p>
                     </div>
-                    <button id="clear-receipts-btn" class="btn btn-ghost" type="button">Clear Log</button>
+                    <button id="clear-receipts-btn" class="btn btn-soft" type="button">Clear History</button>
                 </div>
 
                 <div id="receipts-container" class="receipts-container">
-                    <!-- Receipts injected by app.js -->
+                    <!-- Rendered by app.js -->
                 </div>
             </section>
         </main>

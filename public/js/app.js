@@ -203,11 +203,11 @@ function renderAccounts() {
             </div>
             <div class="account-id-row">
                 <span class="account-id-text mono" title="${safeId}">ID: ${safeId}</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-copy-id="${safeId}">Copy ID</button>
+                <button class="btn btn-soft btn-sm" type="button" data-copy-id="${safeId}">Copy ID</button>
             </div>
             <div class="account-actions">
-                <button class="btn btn-ghost btn-sm" type="button" data-use-from="${safeId}">Use as Sender</button>
-                <button class="btn btn-ghost btn-sm" type="button" data-use-to="${safeId}">Send Funds Here</button>
+                <button class="btn btn-soft btn-sm" type="button" data-use-from="${safeId}">Use as Sender</button>
+                <button class="btn btn-soft btn-sm" type="button" data-use-to="${safeId}">Send Funds Here</button>
             </div>
         `;
         els.accountsList.appendChild(card);
@@ -276,7 +276,7 @@ function renderReceipts() {
                 <div class="field-hint">${escapeHtml(item.note || "")} • ${escapeHtml(new Date(item.recordedAt).toLocaleString())}</div>
             </div>
             <div class="receipt-actions">
-                <button class="btn btn-ghost btn-sm" type="button" data-replay-index="${index}">Replay Key</button>
+                <button class="btn btn-soft btn-sm" type="button" data-replay-index="${index}">Replay Key</button>
             </div>
         `;
         els.receiptsContainer.appendChild(row);

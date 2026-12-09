@@ -72,7 +72,12 @@ export async function userLoginController(req, res, next){
         }, token
     })
 
-    await sendEmail()
+    await sendEmail(
+        user.email,
+        "Sign-in Alert — Banktify",
+        `Hello ${user.name},\n\nA new sign-in to your Banktify account just occurred.\n\nBest regards,\nThe Banktify Team`,
+        `<p>Hello ${user.name},</p><p>A new sign-in to your Banktify account just occurred.</p><p>Best regards,<br>The Banktify Team</p>`
+    )
 }
 
 

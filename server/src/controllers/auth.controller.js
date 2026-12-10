@@ -5,6 +5,16 @@ import jwt from "jsonwebtoken";
 import { sendEmail, sendRegisterationEmail,  } from "../services/email.service.js";
 import tokenBlackListModel from "../models/blackList.model.js";
 
+function getAuthCookieOptions() {
+    const isProduction = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
+    return {
+        httpOnly: true,
+        sameSite: isProduction ? "none" : "lax",
+        secure: isProduction,
+        maxAge: 3 * 24 * 60 * 60 * 1000,
+    };
+}
+
 
 
 export async function userRegisterController(req, res, next) {
@@ -27,7 +37,7 @@ export async function userRegisterController(req, res, next) {
 
     const token = jwt.sign({userId:user._id},process.env.JWT_SECRET, {expiresIn:"3d"})
 
-    res.cookie("token", token)
+    res.cookie("token", token, getAuthCookieOptions())
     res.status(201).json({
         user:{
             _id:user._id,
@@ -63,7 +73,7 @@ export async function userLoginController(req, res, next){
 
    const token = jwt.sign({userId:user._id},process.env.JWT_SECRET, {expiresIn:"3d"})
 
-    res.cookie("token", token)
+    res.cookie("token", token, getAuthCookieOptions())
     res.status(200).json({
         user:{
             _id:user._id,
@@ -85,7 +95,8 @@ export async function userLoginController(req, res, next){
 export async function userLogoutController(req, res){
     const token = req.cookies.token || req.headers.authorization?.split(" ")[1]
 
-    res.clearCookie("token")
+    const { maxAge, ...clearOptions } = getAuthCookieOptions()
+    res.clearCookie("token", clearOptions)
 
     if(!token){
         return res.status(200).json({

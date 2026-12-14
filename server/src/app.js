@@ -41,6 +41,7 @@ app.get("/", (req, res) => {
     });
 });
 
+
 // Ensure MongoDB connection is ready for serverless requests before hitting routes
 app.use("/api", async (req, res, next) => {
     try {

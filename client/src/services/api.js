@@ -3,9 +3,6 @@ import axios from "axios";
 const SESSION_KEY = "banktify_session";
 const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
 
-/**
- * Retrieves the persisted { user, token } session from localStorage.
- */
 export function getSavedSession() {
     try {
         const raw = localStorage.getItem(SESSION_KEY);
@@ -15,9 +12,6 @@ export function getSavedSession() {
     }
 }
 
-/**
- * Persists or clears the user session in localStorage.
- */
 export function saveSession(session) {
     if (!session) {
         localStorage.removeItem(SESSION_KEY);
@@ -51,7 +45,7 @@ async function request(promise) {
         const payload = err.response?.data;
         const message =
             payload?.message ||
-            (status ? `Request failed (${status})` : "Network error: unable to reach API server");
+            (status ? `Request failed (${status})` : "Unable to reach the server");
         const error = new Error(message);
         error.status = status;
         error.payload = payload;

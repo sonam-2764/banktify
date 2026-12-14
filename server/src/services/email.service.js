@@ -8,7 +8,8 @@ import nodemailer from "nodemailer";
  * 3. Falls back to a Nodemailer Ethereal test account if Gmail credentials are expired or missing.
  */
 async function initTransporter() {
-  const appPassword = process.env.EMAIL_PASS || process.env.EMAIL_APP_PASSWORD;
+  const rawPass = process.env.EMAIL_PASS || process.env.EMAIL_APP_PASSWORD || "";
+  const appPassword = rawPass.replace(/\s+/g, "");
 
   if (process.env.EMAIL_USER && appPassword) {
     const gmailPassTransporter = nodemailer.createTransport({
@@ -103,7 +104,7 @@ export const sendEmail = async (to, subject, text, html) => {
     console.log("Message sent: %s", info.messageId);
     const previewUrl = nodemailer.getTestMessageUrl(info);
     if (previewUrl) {
-      console.log("Preview URL: %s", previewUrl);
+      console.log("Preview URL (Ethereal test inbox — not sent to real Gmail): %s", previewUrl);
     }
   } catch (error) {
     console.error("Error sending email:", error.message);

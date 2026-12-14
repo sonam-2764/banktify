@@ -37,16 +37,16 @@ export async function userRegisterController(req, res, next) {
 
     const token = jwt.sign({userId:user._id},process.env.JWT_SECRET, {expiresIn:"3d"})
 
+    await sendRegisterationEmail(user.email, user.name);
+
     res.cookie("token", token, getAuthCookieOptions())
-    res.status(201).json({
+    return res.status(201).json({
         user:{
             _id:user._id,
             email:user.email,
             name:user.name
         }, token
     })
-
-    await sendRegisterationEmail(user.email,user.name);
 }
 
 
@@ -73,21 +73,21 @@ export async function userLoginController(req, res, next){
 
    const token = jwt.sign({userId:user._id},process.env.JWT_SECRET, {expiresIn:"3d"})
 
-    res.cookie("token", token, getAuthCookieOptions())
-    res.status(200).json({
-        user:{
-            _id:user._id,
-            email:user.email,
-            name:user.name
-        }, token
-    })
-
     await sendEmail(
         user.email,
         "Sign-in Alert — Banktify",
         `Hello ${user.name},\n\nA new sign-in to your Banktify account just occurred.\n\nBest regards,\nThe Banktify Team`,
         `<p>Hello ${user.name},</p><p>A new sign-in to your Banktify account just occurred.</p><p>Best regards,<br>The Banktify Team</p>`
     )
+
+    res.cookie("token", token, getAuthCookieOptions())
+    return res.status(200).json({
+        user:{
+            _id:user._id,
+            email:user.email,
+            name:user.name
+        }, token
+    })
 }
 
 
